@@ -1,0 +1,310 @@
+{
+  "info": {
+    "_postman_id": "e128e250-f8ec-4e02-876f-f0c1dd05e1b9",
+    "name": "Assignment 2 - Songs API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60975017",
+    "_collection_link": "https://go.postman.co/collection/60975017-e128e250-f8ec-4e02-876f-f0c1dd05e1b9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Main Endpoints",
+      "item": [
+        {
+          "name": "GET API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET All Songs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/songs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "songs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Songs by Artist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/songs?artist=Queen",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "songs"
+              ],
+              "query": [
+                {
+                  "key": "artist",
+                  "value": "Queen"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Song by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/songs/song001",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "songs",
+                "song001"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Create Song",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"In the End\",\r\n  \"artist\": \"Linkin Park\",\r\n  \"genre\": \"Rock\",\r\n  \"durationSec\": 216\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/songs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "songs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Replace Song",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Numb Updated\",\r\n  \"artist\": \"Linkin Park\",\r\n  \"genre\": \"Alternative Rock\",\r\n  \"durationSec\": 190\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/songs/song001",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "songs",
+                "song001"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Update Song",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"artist\": \"Linkin Park Updated\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/songs/song001",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "songs",
+                "song001"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Song",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/songs/song001",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "songs",
+                "song001"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error Testing",
+      "item": [
+        {
+          "name": "Invalid JSON",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Test\",",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "/api/songs",
+              "path": [
+                "api",
+                "songs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validation Error",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"\",\r\n  \"artist\": \"\",\r\n  \"genre\": \"\",\r\n  \"durationSec\": -10\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "/api/songs",
+              "path": [
+                "api",
+                "songs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Song Not Found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "/api/songs/nonexistent",
+              "path": [
+                "api",
+                "songs",
+                "nonexistent"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsupported Method",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "/api/songs",
+              "path": [
+                "api",
+                "songs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unknown Route",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "/unknown",
+              "path": [
+                "unknown"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
