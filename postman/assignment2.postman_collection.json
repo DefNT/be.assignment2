@@ -296,7 +296,12 @@
             "method": "PUT",
             "header": [],
             "url": {
-              "raw": "/api/songs",
+              "raw": "http://localhost:3000/api/songs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
               "path": [
                 "api",
                 "songs"
