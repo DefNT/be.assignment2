@@ -3,8 +3,8 @@ const express = require("express");
 const router = express.Router();
 
 const songsController = require("../controllers/songs.controller");
-
 const validateRequest = require("../middleware/validate");
+const methodNotAllowed = require("../middleware/methodNotAllowed");
 
 router.route("/")
     .get(songsController.getAll)
@@ -12,16 +12,7 @@ router.route("/")
         validateRequest("POST"),
         songsController.create
     )
-    .all((req, res) => {
-        res.set("Allow", "GET, HEAD, POST");
-
-        res.status(405).json({
-            error: {
-                status: 405,
-                message: "Method not allowed"
-            }
-        });
-    });
+    .all(methodNotAllowed("GET, HEAD, POST"));
 
 router.route("/:id")
     .get(songsController.getById)
@@ -34,15 +25,6 @@ router.route("/:id")
         songsController.update
     )
     .delete(songsController.remove)
-    .all((req, res) => {
-        res.set("Allow", "GET, HEAD, PUT, PATCH, DELETE");
-
-        res.status(405).json({
-            error: {
-                status: 405,
-                message: "Method not allowed"
-            }
-        });
-    });
+    .all(methodNotAllowed("GET, HEAD, PUT, PATCH, DELETE"));
 
 module.exports = router;

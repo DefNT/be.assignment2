@@ -8,12 +8,24 @@ const filePath = path.join(
 );
 
 async function readSongs() {
-    const content = await fs.readFile(filePath, "utf8");
-    return JSON.parse(content);
+    try {
+        const content = await fs.readFile(filePath, "utf8");
+        return JSON.parse(content);
+    } catch (error) {
+        if (error.code === "ENOENT") {
+            await fs.writeFile(filePath, "[]");
+            return [];
+        }
+
+        throw error;
+    }
 }
 
 async function saveSongs(songs) {
-    await fs.writeFile(filePath,JSON.stringify(songs, null, 2));
+    await fs.writeFile(
+        filePath,
+        JSON.stringify(songs, null, 2)
+    );
 }
 
 async function getAllSongs(artist) {
@@ -37,37 +49,39 @@ async function getSongById(id) {
 function validateSong(data, mode) {
     const errors = [];
 
-    const allowedFields = ["title", "artist", "genre", "durationSec"];
-
     if (!data || typeof data !== "object" || Array.isArray(data)) {
         return ["Request body must be a JSON object"];
     }
 
-    for (const field of Object.keys(data)) {
-    if (!allowedFields.includes(field)) {
-        errors.push(`${field} is not allowed`);
-    }
-    }
+    const editableFields = [
+        "title",
+        "artist",
+        "genre",
+        "durationSec"
+    ];
 
-    if (mode === "PATCH" && Object.keys(data).length === 0) {
-        errors.push("At least one field must be provided");
+    if (
+        mode === "PATCH" &&
+        !editableFields.some(field => data[field] !== undefined)
+    ) {
+        errors.push("At least one editable field must be provided");
     }
 
     for (const field of ["title", "artist", "genre"]) {
         if (mode !== "PATCH" || data[field] !== undefined) {
-        if (
-            typeof data[field] !== "string" ||
-            data[field].trim() === ""
-        ) {
-            errors.push(`${field} must be a non-empty string`);
-        }
+            if (
+                typeof data[field] !== "string" ||
+                data[field].trim() === ""
+            ) {
+                errors.push(`${field} must be a non-empty string`);
+            }
         }
     }
 
     if (mode !== "PATCH" || data.durationSec !== undefined) {
         if (
-        !Number.isInteger(data.durationSec) ||
-        data.durationSec <= 0
+            !Number.isInteger(data.durationSec) ||
+            data.durationSec <= 0
         ) {
             errors.push("durationSec must be a positive integer");
         }
@@ -107,16 +121,27 @@ async function updateSong(id, data) {
     }
 
     const updatedSong = {
-        ...songs[index],
-        ...data,
-        updatedAt: new Date().toISOString()
+        ...songs[index]
     };
 
-    for (const field of ["title", "artist", "genre"]) {
-    if (updatedSong[field] !== undefined) {
-            updatedSong[field] = updatedSong[field].trim();
+    const editableFields = [
+        "title",
+        "artist",
+        "genre",
+        "durationSec"
+    ];
+
+    for (const field of editableFields) {
+        if (data[field] !== undefined) {
+            if (typeof data[field] === "string") {
+                updatedSong[field] = data[field].trim();
+            } else {
+                updatedSong[field] = data[field];
+            }
         }
     }
+
+    updatedSong.updatedAt = new Date().toISOString();
 
     songs[index] = updatedSong;
 
