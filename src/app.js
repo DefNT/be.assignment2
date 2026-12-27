@@ -4,27 +4,36 @@ const app = express();
 
 const requestId = require("./middleware/requestId");
 const logger = require("./middleware/logger");
+const methodNotAllowed = require("./middleware/methodNotAllowed");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
 
 const songsRoutes = require("./routes/songs.routes");
 
 app.use(requestId);
-
 app.use(logger);
-
 app.use(express.json());
 
-app.get("/", (req, res) => {
-    res.status(200).json({
-        name: "Songs API",
-        version: "1.0.0",
-        description: "API for managing songs",
-        endpoints: {
-            songs: "/api/songs"
-        }
-    });
-});
+app.route("/")
+    .get((req, res) => {
+        res.status(200).json({
+            fullName: "Zhortbas Turlykhan",
+            group: "SE-2530",
+            variant: 7,
+            resource: "Songs",
+            endpoints: [
+                "GET /",
+                "GET /api/songs",
+                "GET /api/songs?artist=Queen",
+                "GET /api/songs/:id",
+                "POST /api/songs",
+                "PUT /api/songs/:id",
+                "PATCH /api/songs/:id",
+                "DELETE /api/songs/:id"
+            ]
+        });
+    })
+    .all(methodNotAllowed("GET, HEAD"));
 
 app.use("/api/songs", songsRoutes);
 

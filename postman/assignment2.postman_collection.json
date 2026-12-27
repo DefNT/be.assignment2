@@ -226,7 +226,12 @@
               }
             },
             "url": {
-              "raw": "/api/songs",
+              "raw": "http://localhost:3000/api/songs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
               "path": [
                 "api",
                 "songs"
@@ -250,7 +255,12 @@
               }
             },
             "url": {
-              "raw": "/api/songs",
+              "raw": "http://localhost:3000/api/songs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
               "path": [
                 "api",
                 "songs"
@@ -265,7 +275,12 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "/api/songs/nonexistent",
+              "raw": "http://localhost:3000/api/songs/nonexistent",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
               "path": [
                 "api",
                 "songs",
@@ -296,7 +311,12 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "/unknown",
+              "raw": "http://localhost:3000/unknown",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
               "path": [
                 "unknown"
               ]
