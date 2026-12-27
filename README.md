@@ -1,7 +1,5 @@
 # Assignment 2 — Songs API with Express
 
-## Student Information
-
 - **Student:** Zhortbas Turlykhan
 - **Group:** SE-2530
 - **Student ID (last digit):** 7
@@ -15,6 +13,44 @@ This project is a REST API for managing a collection of songs, developed using *
 The project supports creating, retrieving, updating, filtering, and deleting songs. It follows an MVC-style architecture, separating routes, controllers, models, and middleware
 
 Song data is stored in a local JSON file: `data/songs.json`
+
+## Project Structure
+
+```text
+be.assignment2/
+│
+├── data/
+│   └── songs.json
+│
+├── postman/
+│   └── assignment2.postman_collection.json
+│
+├── src/
+│   ├── controllers/
+│   │   └── songs.controller.js
+│   │
+│   ├── middleware/
+│   │   ├── errorHandler.js
+│   │   ├── logger.js
+│   │   ├── methodNotAllowed.js
+│   │   ├── notFound.js
+│   │   ├── requestId.js
+│   │   └── validate.js
+│   │
+│   ├── models/
+│   │   └── songs.model.js
+│   │
+│   ├── routes/
+│   │   └── songs.routes.js
+│   │
+│   ├── app.js
+│   └── server.js
+│
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
 ## Technologies Used
 
@@ -112,44 +148,6 @@ The application uses an MVC-style structure to separate responsibilities
 4. **Models:** The model contains the application logic for validating songs and performing CRUD operations. It is also responsible for reading and writing `data/songs.json`
 
 Unknown routes are handled by the not-found middleware, while unexpected errors are passed to the centralized error handler
-
-## Project Structure
-
-```text
-be.assignment2/
-│
-├── data/
-│   └── songs.json
-│
-├── postman/
-│   └── assignment2.postman_collection.json
-│
-├── src/
-│   ├── controllers/
-│   │   └── songs.controller.js
-│   │
-│   ├── middleware/
-│   │   ├── errorHandler.js
-│   │   ├── logger.js
-│   │   ├── methodNotAllowed.js
-│   │   ├── notFound.js
-│   │   ├── requestId.js
-│   │   └── validate.js
-│   │
-│   ├── models/
-│   │   └── songs.model.js
-│   │
-│   ├── routes/
-│   │   └── songs.routes.js
-│   │
-│   ├── app.js
-│   └── server.js
-│
-├── .gitignore
-├── package.json
-├── package-lock.json
-└── README.md
-```
 
 ## What Express Replaced
 
