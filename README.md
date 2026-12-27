@@ -140,14 +140,7 @@ Unsupported methods on known routes also return an `Allow` response header indic
 
 ## Project Architecture
 
-The application uses an MVC-style structure to separate responsibilities
-
-1. **Middleware:** Every request passes through request ID generation, logging, and JSON body parsing. Validation middleware checks request data when creating or updating songs
-2. **Routes:** The Express Router maps HTTP methods and URL paths to the appropriate middleware and controller functions
-3. **Controllers:** Controllers process incoming requests, call the model, and send JSON responses with the appropriate HTTP status codes
-4. **Models:** The model contains the application logic for validating songs and performing CRUD operations. It is also responsible for reading and writing `data/songs.json`
-
-Unknown routes are handled by the not-found middleware, while unexpected errors are passed to the centralized error handler
+Each request passes through the request ID, logger and `express.json()` middleware, and then the router matches its method and path. For POST, PUT and PATCH, the validation middleware checks the body using rules from the model. The controller reads the request, calls the model (which reads and writes `data/songs.json`) and sends the JSON response. Unknown paths go to the not-found middleware, and errors go to the centralized error handler
 
 ## What Express Replaced
 
